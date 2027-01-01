@@ -5,10 +5,13 @@ $frontend = Join-Path $root "frontend"
 $backend = Join-Path $root "backend"
 
 Push-Location $frontend
+$previousApiUrl = $env:VITE_API_URL
 try {
+    $env:VITE_API_URL = "/api"
     npm run build
 }
 finally {
+    $env:VITE_API_URL = $previousApiUrl
     Pop-Location
 }
 

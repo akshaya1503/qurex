@@ -38,9 +38,9 @@ Create the first administrator from `backend/` by setting `QUREX_ADMIN_EMAIL`, `
 
 ## Deployment
 
-- **Render:** create a Python web service rooted at `backend/`, build command `pip install -r requirements.txt`, start command `uvicorn app.main:app --host 0.0.0.0 --port $PORT`. Configure the backend environment variables from `.env.example`.
-- **MongoDB Atlas:** provision a database user and network access rule, then set `MONGODB_URL` to the Atlas connection URI in Render. Keep secrets in the hosting provider's environment configuration.
-- **Vercel:** create a project rooted at `frontend/` with build command `npm run build` and output directory `dist`. Set `VITE_API_URL` to the deployed API's `/api` URL. Configure the matching frontend origin in backend `FRONTEND_ORIGINS`.
+- **Render:** use the Blueprint in `render.yaml` to deploy the frontend and API together as one Docker web service. Render will generate a unique `JWT_SECRET`; provide `MONGODB_URL` as a secret environment variable when prompted.
+- **MongoDB Atlas:** create an M0 free cluster and database user. Add a network access rule that allows Render connections (Atlas `0.0.0.0/0` is required for Render's dynamic outbound addresses). Copy the application's connection URI into Render's `MONGODB_URL`; replace the URI's database name with `qurex` and URL-encode special characters in the database user's password. Never commit this URI.
+- Once the Render Blueprint is deployed and healthy, the single service URL serves the frontend, API (`/api`), and API docs (`/docs`).
 
 ## Security and operations
 
